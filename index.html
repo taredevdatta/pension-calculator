@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>पेन्शन पर्याय कॅल्क्युलेटर</title>
+<meta name="claude:search" content="मराठीतील पेन्शन कॅल्क्युलेटर. NPS, सुधारित NPS (RNPS) आणि UPS यांची स्वतःच्या वेतन व सेवेनुसार तुलना करा. Maharashtra pension option calculator in Marathi.">
+<meta name="theme-color" content="#1d1b2e">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* layout: header, sticky tabs, three result cards, input tiles in a grid, results below */
+:root{--tint:#efe6f4;--deep:#2b1140;--soft:#f4eef8;--zebra:#faf7fc;--field:#c6b5d1;--plum:#3d1c52;--gold:#f2a900;--bg:#f6f2f8;--card:#fff;--ink:#22152b;--mute:#6b5c76;--line:#e0d5e7;--nps:#c2410c;--rnps:#6d28a8;--ups:#0f766e;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,system-ui,sans-serif}
+h1,h2,h3{font-family:'Baloo 2',Mukta,sans-serif;line-height:1.3;margin:0 0 8px}h2{font-size:1.25rem}h3{font-size:1.08rem}
+header{background:var(--plum);color:#fff;padding:22px 16px 46px;border-bottom:6px solid var(--gold)}header>div,main,footer{max-width:1100px;margin:auto}
+header h1{font-size:clamp(1.6rem,6vw,2.5rem);color:var(--gold)}header p{margin:0;max-width:60ch}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;justify-content:center;margin:-24px 12px 14px;pointer-events:none}
+nav button{pointer-events:auto;border:2px solid var(--plum);background:#fff;color:var(--plum);border-radius:99px;padding:8px 14px;font:700 .95rem Mukta,sans-serif}
+nav button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#22152b}
+main{padding:0 12px}.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:14px;min-width:0}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:14px}
+.pick{background:var(--card);border-top:8px solid var(--c);padding:12px 14px;border-radius:6px;box-shadow:0 2px 8px #3d1c5218}
+.pick b{display:block;font:800 1.9rem 'Baloo 2';color:var(--c);font-variant-numeric:tabular-nums}.pick small,.hint{color:var(--mute);font-size:.86rem;display:block}
+.inputs{columns:3 300px;column-gap:14px}
+details{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--plum);border-radius:6px;margin-bottom:12px}
+summary{padding:11px 14px;font-weight:700;cursor:pointer}details>div{padding:0 14px 14px}
+label{display:block;font-weight:600;margin-top:10px}
+input,select{width:100%;font:inherit;padding:7px 9px;border:1px solid var(--field);border-radius:4px;background:#fdfbfe;color:var(--ink)}
+input[type=checkbox]{width:auto;margin-right:8px}
+.row{display:flex;gap:6px;align-items:center;margin-top:5px}.row>*{min-width:0;flex:1}.row button{flex:0 0 auto}
+button{cursor:pointer;font:600 .95rem Mukta,sans-serif}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{background:var(--plum);color:#fff;border:0;border-radius:4px;padding:8px 14px}.btn.alt{background:#fff;color:var(--plum);border:1px solid var(--plum)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#22152b}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 16px;align-items:center}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.tiles>div{border:1px dashed #bda9ca;border-radius:6px;padding:8px 10px}.tiles b{display:block;font-size:1.2rem}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.93rem}th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right;vertical-align:top}th{background:var(--tint)}th:first-child,td:first-child{text-align:left}
+.text td,.text th{text-align:left;min-width:130px}
+svg{width:100%;height:auto;display:block}.key{display:flex;gap:14px;flex-wrap:wrap;font-weight:600}.key i{display:inline-block;width:14px;height:5px;margin-right:5px;vertical-align:middle}
+.note{background:#fff5d6;border-left:5px solid var(--gold);padding:8px 12px;border-radius:4px;margin-bottom:12px}
+footer{padding:12px 16px 30px;color:var(--mute);font-size:.88rem}
+[hidden]{display:none!important}
+@media print{nav,.acts,#inputs,.note{display:none!important}header{padding:10px;background:#fff;color:#000}header h1{color:#000}body{background:#fff}.card,.pick{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* UI refinements */
+body{font-size:16px;-webkit-font-smoothing:antialiased}h1,h2,h3,.pick b{font-family:'Baloo 2',Mukta,system-ui,sans-serif}
+header{padding-top:18px}.due{display:inline-block;margin-top:10px;background:#ffffff1f;border:1px solid #ffffff55;border-radius:99px;padding:3px 12px;font-size:.92rem;font-weight:600}
+nav{gap:4px;width:max-content;max-width:calc(100% - 16px);margin:-26px auto 14px;background:#fff;padding:4px;border-radius:99px;box-shadow:0 4px 16px #1c0a2a40}
+nav button{border:0;padding:9px 13px;white-space:nowrap}
+.trio{gap:8px}.pick{border-top:0;border-left:7px solid var(--c);border-radius:10px}.pick strong{font-size:1rem}
+.bar{height:8px;background:var(--tint);border-radius:9px;margin:4px 0 6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c)}
+.meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.card{border-radius:12px;padding:16px}details{border-radius:10px;border-left-width:4px}summary{padding:13px 14px;font-size:1.02rem;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:1.3rem;line-height:1;color:var(--plum)}details[open] summary::after{content:"−"}details[open] summary{border-bottom:1px solid var(--line)}
+input,select{min-height:44px;border-radius:8px}button{min-height:40px}.btn{border-radius:8px}
+.tiles>div{border:0;background:var(--soft);border-radius:10px}
+td:first-child,th:first-child{position:sticky;left:0;background:#fff}th:first-child{background:var(--tint)}tbody tr:nth-child(even) td{background:var(--zebra)}
+#dock{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-width:560px;margin:auto;display:flex;background:var(--deep);color:#fff;border-radius:14px;box-shadow:0 6px 24px #0005;z-index:6;border:0;padding:6px}
+#dock span{flex:1;text-align:center;border-bottom:4px solid var(--c);margin:0 4px;font-size:.8rem;line-height:1.3}#dock b{display:block;font-size:1rem}
+footer{padding-bottom:90px}
+@media print{#dock{display:none!important}}
+
+/* header + themes */
+:root{--accent:#e8590c}
+:root[data-th=narangi]{--plum:#1d1b2e;--gold:#ffa94d;--accent:#d9480f;--bg:#f7f5f2;--ink:#1d1b2e;--mute:#66626f;--line:#e6e0d8;--tint:#f3eee8;--deep:#1d1b2e;--soft:#f6f1eb;--zebra:#fbf9f6;--field:#c9c1b6}
+:root[data-th=jambhla]{--plum:#3d1c52;--gold:#f2a900;--accent:#6d28a8;--bg:#f6f2f8;--ink:#22152b;--mute:#6b5c76;--line:#e0d5e7;--tint:#efe6f4;--deep:#2b1140;--soft:#f4eef8;--zebra:#faf7fc;--field:#c6b5d1}
+:root[data-th=nila]{--plum:#0f2d5c;--gold:#ffb627;--accent:#1746a2;--bg:#f2f5fa;--ink:#101a2e;--mute:#55627a;--line:#d3dcea;--tint:#e5ecf7;--deep:#0a1f42;--soft:#edf2fa;--zebra:#f7f9fd;--field:#b3c1da}
+:root[data-th=hirva]{--plum:#0d4a3a;--gold:#f4c430;--accent:#0d6b4f;--bg:#f2f7f4;--ink:#10231c;--mute:#526b60;--line:#d2e3da;--tint:#e3f0e9;--deep:#08332a;--soft:#ecf5f0;--zebra:#f7fbf9;--field:#afcabd}
+:root[data-th=maroon]{--plum:#6e1423;--gold:#ffc15e;--accent:#8f1d30;--bg:#faf4f3;--ink:#2a1216;--mute:#765a5f;--line:#ead6d8;--tint:#f6e5e6;--deep:#4a0c17;--soft:#f9eeee;--zebra:#fdf8f8;--field:#d8b6bb}
+
+header{background:#fffdf8;color:var(--ink);border-top:8px solid var(--accent);border-bottom:1px solid var(--line);padding:10px 18px 40px}
+.themes{display:flex;justify-content:flex-end;align-items:center;gap:8px;font-size:.85rem;color:var(--mute)}
+.themes button{width:26px;height:26px;min-height:26px;border-radius:50%;border:0;padding:0;background:var(--s)}
+.themes button[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--s)}
+.hgrid{display:grid;grid-template-areas:"title" "timer" "author";gap:14px;margin-top:6px}
+@media (min-width:800px){.hgrid{grid-template-columns:1.1fr 1fr;grid-template-areas:"title timer" "author timer";align-content:center;column-gap:32px}}
+.htitle{grid-area:title}header h1{color:var(--ink);font-size:clamp(2.2rem,10vw,3.1rem);line-height:1.18;margin:0 0 4px;font-weight:800}
+h1 em{display:block;font-style:normal;color:var(--accent)}header p{color:var(--mute);font-size:1.05rem}
+.timer{grid-area:timer;align-self:center;background:var(--deep);color:#fff;border-radius:16px;padding:12px;text-align:center}
+.tlabel{color:var(--gold);font-weight:700}
+.clock{display:grid;grid-template-columns:repeat(4,1fr);margin-top:4px}
+.clock b{display:block;font:800 clamp(2rem,10vw,2.8rem)/1.2 'Baloo 2',Mukta,sans-serif;font-variant-numeric:tabular-nums}
+.clock span{font-size:.82rem;opacity:.85}
+.tnote{font-size:.85rem;margin-top:6px;opacity:.9}
+.author{grid-area:author;border-top:1px solid var(--line);padding-top:10px;font-size:.88rem;line-height:1.45;color:var(--mute)}
+.author b{display:block;font-size:1.1rem;color:var(--ink)}.author span,.author a{display:block}.author a{color:var(--accent);text-decoration:none;overflow-wrap:anywhere}
+@media print{.themes,.timer{display:none!important}header{border:0}header h1,h1 em{color:#000}}
+/* mobile */
+label:has(input[type=checkbox]){display:flex;align-items:center;min-height:44px}
+input[type=checkbox]{min-height:0;width:20px;height:20px;flex:0 0 auto}
+.swipe{display:none}
+@media (max-width:600px){main{padding:0 8px}.card{padding:12px 10px}
+table{font-size:.82rem}th,td{padding:7px 4px}
+.text td,.text th{min-width:112px}.text td:first-child,.text th:first-child{min-width:84px;max-width:96px}
+.swipe{display:block;color:var(--mute);font-size:.86rem;margin:0 0 6px}}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+<div class="themes" role="group" aria-label="रंग निवडा"><span>रंग:</span><button data-th="narangi" style="--s:#e8590c" aria-label="नारिंगी" title="नारिंगी"></button><button data-th="jambhla" style="--s:#6d28a8" aria-label="जांभळा" title="जांभळा"></button><button data-th="nila" style="--s:#1746a2" aria-label="निळा" title="निळा"></button><button data-th="hirva" style="--s:#0d6b4f" aria-label="हिरवा" title="हिरवा"></button><button data-th="maroon" style="--s:#8f1d30" aria-label="मरून" title="मरून"></button></div>
+<div class="hgrid">
+<div class="htitle"><h1>पेन्शन पर्याय <em>कॅल्क्युलेटर</em></h1><p>NPS · सुधारित NPS · UPS यांची तुलना</p></div>
+<div class="timer" id="timer"><div class="tlabel">RNPS पर्यायाची मुदत ३१ डिसेंबर २०२६</div>
+<div class="clock" aria-hidden="true"><div><b id="cd">–</b><span>दिवस</span></div><div><b id="ch">–</b><span>तास</span></div><div><b id="cm">–</b><span>मिनिटे</span></div><div><b id="cs">–</b><span>सेकंद</span></div></div>
+<div class="tnote" id="due" role="status"></div></div>
+<div class="author"><b>देवदत्त तारे</b><span>सहायक प्राध्यापक, पदव्युत्तर वाणिज्य विभाग, गोंडवाना विद्यापीठ, गडचिरोली</span><a href="mailto:tare.devdatta@unigug.ac.in">tare.devdatta@unigug.ac.in</a></div>
+</div></div></header>
+<nav role="tablist"><button role="tab" data-t="calc" aria-selected="true">हिशेब</button><button role="tab" data-t="learn" aria-selected="false">योजना समजून घ्या</button><button role="tab" data-t="limits" aria-selected="false">गृहीतके व मर्यादा</button></nav>
+<main>
+<section id="t-calc">
+<div class="note" id="exnote">खालील आकडे <b>काल्पनिक उदाहरण</b> आहेत (मध्य-सेवेतील कर्मचारी). प्रत्येक आकड्याच्या जागी स्वतःचा आकडा भरा.</div>
+<div class="trio" id="trio"></div>
+<h2>तुमचे तपशील</h2>
+<div class="inputs" id="inputs"></div>
+<div class="acts"><button class="btn alt" id="reset">Clear</button><button class="btn" id="pdf">PDF डाउनलोड करा</button><span id="status" role="status"></span></div>
+<div id="out"></div>
+</section>
+<section id="t-learn" hidden>
+<div class="card"><h2>तीन पर्याय एका नजरेत</h2><p class="swipe">सर्व पर्याय पाहण्यासाठी तक्ता डावीकडे सरकवा →</p><div class="scroll"><table class="text">
+<tr><th>मुद्दा</th><th>NPS मध्ये राहणे</th><th>RNPS (महाराष्ट्र)</th><th>UPS (पात्रता तपासा)</th></tr>
+<tr><td>काय मिळते</td><td>जमा रकमेतून एकरकमी पैसे आणि वार्षिकी</td><td>शेवटच्या मूळ वेतनाच्या ५०% निश्चित पेन्शन + DR</td><td>शेवटच्या १२ महिन्यांच्या सरासरी मूळ वेतनाच्या ५०% + DR</td></tr>
+<tr><td>पूर्ण लाभासाठी सेवा</td><td>लागू नाही</td><td>२० वर्षे</td><td>२५ वर्षे; १० वर्षांपासून प्रमाणशीर</td></tr>
+<tr><td>तुमची NPS जमा रक्कम</td><td>तुमचीच: ६०% रोख, ४०% वार्षिकी</td><td>६०% एकरकमी भाग शासनाकडे जमा; ४०% वार्षिकी पेन्शनमध्ये समायोजित</td><td>निश्चित पेन्शनसाठी वापरली जाते. ६०% पर्यंत काढल्यास पेन्शन त्या प्रमाणात कमी</td></tr>
+<tr><td>निवृत्तीवेळी जादा रक्कम</td><td>नाही</td><td>नाही (सेवा उपदान आधीच्या आदेशांनुसार)</td><td>प्रत्येक पूर्ण ६ महिन्यांच्या सेवेसाठी (मूळ+DA) च्या १/१०</td></tr>
+<tr><td>किमान पेन्शन</td><td>नाही</td><td>१० वर्षांनंतर दरमहा ₹७,५००</td><td>१० वर्षांनंतर दरमहा ₹१०,०००</td></tr>
+<tr><td>कुटुंब निवृत्तीवेतन</td><td>निवडलेल्या वार्षिकीवर अवलंबून</td><td>पेन्शनच्या ६०%</td><td>पेन्शनच्या ६०%</td></tr>
+<tr><td>बाजाराची जोखीम</td><td>तुमची</td><td>राज्य शासनाची</td><td>शासनाची</td></tr>
+<tr><td>पर्यायाची मुदत</td><td>आपोआप लागू</td><td><b>एकदाच पर्याय, ३१.१२.२०२६ पर्यंत</b></td><td>केंद्राची मुदत ३०.११.२०२५ ला संपली. RNPS मधून UPS मध्ये एकदा बदलाचा उल्लेख राज्य शासन निर्णयात आहे (३१.०३.२०२७ किंवा त्याआधीची केंद्रीय अंतिम तारीख). राज्यासाठी स्वतंत्र UPS मुदत आढळली नाही.</td></tr>
+</table></div></div>
+<div class="card"><h2>तुलनेमागची कल्पना</h2><p>NPS मध्ये तुमच्याकडे एक जमा रक्कम येते आणि तिच्या काही भागातून मासिक उत्पन्न घेता. RNPS किंवा UPS मध्ये ती रक्कम (पूर्ण किंवा अंशतः) देऊन त्याबदल्यात शेवटच्या वेतनाशी जोडलेले, DR सह वाढणारे पेन्शनचे आश्वासन घेता.</p>
+<p>म्हणून खरा प्रश्न: हे पेन्शन किती वर्षे मिळेल आणि जमा रकमेने किती कमावले असते? <b>बरोबरीचे वय</b> म्हणजे पेन्शनमधून मिळालेली एकूण रक्कम NPS च्या एकरकमी रक्कम + वार्षिकीला मागे टाकते ते वय.</p>
+<ul><li>NPS परतावा जास्त असेल तर सोडावी लागणारी रक्कम मोठी आणि बरोबरीचे वय उशिरा.</li><li>DR महागाईइतका वाढला तरच पेन्शनची क्रयशक्ती टिकते.</li><li>RNPS शेवटच्या मूळ वेतनावर ठरते; अखेरच्या वर्षांतील पदोन्नती ती थेट वाढवते.</li><li>निश्चित पेन्शनमध्ये वारसांसाठी जमा रक्कम राहत नाही; फक्त कुटुंब निवृत्तीवेतन.</li></ul></div>
+<div class="card"><h2>निवडण्यापूर्वी स्वतःला विचारा</h2><ul><li>आमच्या कुटुंबात साधारण आयुर्मान किती? जोडीदाराचे वय काय?</li><li>निवृत्तीवेळी घर किंवा मुलांच्या शिक्षणासाठी मोठी रक्कम लागेल का?</li><li>भाडे वगैरे इतर उत्पन्न आहे का?</li><li>NPS मधून रक्कम काढली आहे का? RNPS साठी ती १०% व्याजासह परत भरावी लागते.</li><li>निवृत्तीपूर्वी राजीनामा दिल्यास NPS मध्येच राहाल; RNPS पेन्शन मिळणार नाही.</li></ul></div>
+<div class="card"><h2>स्रोत</h2><ol>
+<li><a href="https://gr.maharashtra.gov.in/gr/202409201312096305/mr" target="_blank" rel="noopener">वित्त विभाग शासन निर्णय, दि. २०.०९.२०२४</a> — सुधारित राष्ट्रीय निवृत्तिवेतन योजना आणि UPS लागू करण्याबाबत (सांकेतांक २०२४०९२०१३१२०९६३०५)</li>
+<li><a href="https://gr.maharashtra.gov.in/gr/202605061114198905/mr" target="_blank" rel="noopener">वित्त विभाग शासन परिपत्रक, दि. ०६.०५.२०२६</a> — सुधारित राष्ट्रीय निवृत्तिवेतन योजनेची कार्यपद्धती (सांकेतांक २०२६०५०६१११४१९८९०५)</li>
+</ol></div>
+</section>
+<section id="t-limits" hidden>
+<div class="card"><h2>आकडे कसे काढले जातात</h2><ul><li>मूळ वेतन वार्षिक वेतनवाढ आणि तुम्ही भरलेल्या पदोन्नतींनी वाढते.</li><li>तुम्ही प्रत्यक्ष दर न भरल्यास DA दर जानेवारी व जुलैमध्ये गृहीत दराने वाढतो. वेतन आयोग भरल्यास मूळ वेतन फिटमेंट घटकाने गुणले जाते आणि DA पुन्हा ठरतो.</li><li>दरमहा तुमचे व शासनाचे अंशदान जमा रकमेत पडते आणि त्यावर परतावा मिळतो.</li><li>NPS: वार्षिकीचा भाग स्थिर मासिक रक्कम देतो; उरलेली रक्कम निवडलेल्या वयापर्यंत महागाईनुसार वाढत्या हप्त्यांत वापरली जाते.</li><li>RNPS: टक्केवारी × शेवटचे मूळ वेतन × सेवा घटक, अधिक DR. UPS: १२ महिन्यांच्या सरासरीवर, अधिक एकरकमी लाभ.</li><li>"आजचे रुपये" म्हणजे भविष्यातील रक्कम महागाई वजा करून.</li></ul></div>
+<div class="card"><h2>हिशेबात नसलेल्या गोष्टी</h2><ul><li>पेन्शन, वार्षिकी व एकरकमी रकमेवरील आयकर.</li><li>किमान पेन्शन, उपदान (ग्रॅच्युइटी) आणि रजा रोखीकरण.</li><li>पूर्वी NPS मधून काढलेल्या रकमेची परतफेड आणि नियोजित अंशतः काढणी.</li><li>खरेदी किंमत परत देणाऱ्या किंवा संयुक्त वार्षिकी, आणि वार्षिकी दरातील बदल.</li><li>वेतन आयोगाची थकबाकी आणि नव्या वेतन मॅट्रिक्सची प्रत्यक्ष निश्चिती.</li><li>निवृत्तीपूर्वी मृत्यू किंवा राजीनामा, आणि कुटुंब निवृत्तीवेतनाचे सविस्तर नियम.</li><li>UPS तुम्हाला खुली आहे का. येथे तुमची जमा रक्कम निश्चित पेन्शनसाठी वापरली जाते असे धरले आहे; वार्षिकी वेगळी ठेवता येत असल्याचे कार्यालयाने सांगितल्यास UPS चा आकडा जास्त होईल.</li></ul></div>
+<div class="card"><h2>गोपनीयता</h2><p>तुमचे आकडे फक्त या उपकरणावरील ब्राउझरमध्ये साठतात आणि कुठेही पाठवले जात नाहीत. मूळ उदाहरणावर परतण्यासाठी "Clear" दाबा.</p></div>
+</section>
+</main>
+<button id="dock" aria-label="निकालाकडे जा" hidden></button>
+<footer><b>निर्मिती:</b> देवदत्त तारे, सहायक प्राध्यापक, पदव्युत्तर वाणिज्य विभाग, गोंडवाना विद्यापीठ, गडचिरोली · tare.devdatta@unigug.ac.in<br>हे शैक्षणिक साधन आहे; आर्थिक सल्ला किंवा शासकीय कॅल्क्युलेटर नाही. नियम, मुदती आणि पात्रता बदलू शकतात. निवड करण्यापूर्वी आपल्या DDO किंवा वित्त विभागाकडून खात्री करा.</footer>
+<script>
+function ym(y,m){return y*12+m}
+function calc(p){
+  const s=ym(p.sy,p.sm), e=ym(p.ey,p.em), j=ym(p.jy,p.jm);
+  const n=Math.max(1,e-s+1);
+  let basic=p.basic, fit=1, da=1+p.da/100, pot=p.corpus, upot=p.corpus; const hist=[];
+  const half=Math.sqrt(1+p.dag/100), mr=Math.pow(1+p.ret/100,1/12)-1;
+  for(let t=s;t<=e;t++){
+    const y=Math.floor((t-1)/12), m=t-y*12;
+    if(t>s){
+      if(m===1||m===7) da*=half;
+      if(m===p.inc_m) basic*=1+p.inc/100;
+      p.promos.forEach(x=>{if(ym(x.y,x.m)===t&&x.b>0) basic=x.b*fit});
+      p.actual.forEach(x=>{if(ym(x.y,x.m)===t) da=1+x.da/100});
+      p.pay.forEach(x=>{if(ym(x.y,x.m)===t&&x.f>0){basic*=x.f;fit*=x.f;da=1+x.da/100}});
+    }
+    const w=basic*da;
+    pot=pot*(1+mr)+w*(p.own+p.gov)/100;
+    upot=upot*(1+mr)+w*(p.own+p.ugov)/100;
+    hist.push(basic);
+  }
+  const last=basic, avg=hist.slice(-12).reduce((a,b)=>a+b,0)/Math.min(12,hist.length);
+  const svcM=Math.max(0,e-j+1), svc=Math.floor(svcM/12);
+  const ash=Math.min(100,Math.max(0,p.ashare))/100;
+  const annuity=pot*ash*p.arate/100/12, lump=pot*(1-ash);
+  const rn=p.rpct/100*last*Math.min(1,svc/Math.max(1,p.rfull))*da;
+  const wd=Math.min(60,Math.max(0,p.uwd))/100;
+  const up=p.upct/100*avg*Math.min(1,svc/Math.max(1,p.ufull))*da*(1-wd);
+  const ulump=p.ulf*last*da*Math.floor(svcM/6)+wd*upot;
+  const years=Math.max(1,Math.round(p.toage-p.age)), N=years*12;
+  const post=Math.pow(1+p.pret/100,1/12)-1, g=p.inf/100, dr=p.drg/100;
+  let f=0; for(let k=0;k<N;k++) f+=Math.pow(1+g,k/12)/Math.pow(1+post,k+1);
+  const w0=lump/f, u0=ulump/f;
+  const today=Math.pow(1+g,n/12);
+  const K=yr=>Math.min(yr*12,N-1)/12;
+  const defl=yr=>today*Math.pow(1+g,K(yr));
+  const at=yr=>{const G=Math.pow(1+g,K(yr)), D=Math.pow(1+dr,K(yr));
+    return {nps:annuity+w0*G, rnps:rn*D, ups:up*D+u0*G}};
+  const real=(k,yr)=>at(yr)[k]/defl(yr);
+  const disc=Math.pow(1+p.disc/100,1/12)-1;
+  // present value at retirement
+  function total(months){let a=lump,b=0,c=ulump;for(let k=0;k<months;k++){const v=Math.pow(1+disc,k+1),D=Math.pow(1+dr,k/12);a+=annuity/v;b+=rn*D/v;c+=up*D/v}return{nps:a/today,rnps:b/today,ups:c/today}}
+  function breakeven(key){let a=lump,b=key==='ups'?ulump:0;const pen=key==='ups'?up:rn;const series=[];let be=null;
+    for(let k=0;k<720;k++){const v=Math.pow(1+disc,k);a+=annuity/v;b+=pen*Math.pow(1+dr,k/12)/v;
+      if(be===null&&b>=a)be=p.age+(k+1)/12; if(k%12===11)series.push({age:p.age+(k+1)/12,nps:a/today,v:b/today})}
+    return{be,series}}
+  const slump=p.ulf*last*da*Math.floor(svcM/6);
+  return {slump,last,avg,da,pot,lump,annuity,rn,up,ulump,svc,svcM,n,today,years,at,real,total,breakeven,handed:lump};
+}
+const MON=['जाने','फेब्रु','मार्च','एप्रिल','मे','जून','जुलै','ऑगस्ट','सप्टें','ऑक्टो','नोव्हें','डिसें'];
+const EX={name:'',desig:'',level:'',sy:2026,sm:12,ey:2049,em:6,jy:2017,jm:8,age:60,toage:85,basic:68900,da:60,corpus:1650000,own:10,gov:14,ugov:10,inc:3,inc_m:7,promos:[{y:2029,m:8,b:92000},{y:2033,m:8,b:137000},{y:2042,m:8,b:195000}],dag:5,actual:[],pay:[],ret:7,pret:7,arate:6,ashare:40,inf:5,drg:5,disc:7,rpct:50,rfull:20,upct:50,ufull:25,ulf:0.1,uwd:0,ups:true};
+const KEY='pension-mr-v1', clone=o=>JSON.parse(JSON.stringify(o));
+let P=clone(EX); try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&!d.cleared)P=Object.assign(P,d)}catch(e){}
+let chart='income', money='today';
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const R=x=>'₹'+Math.round(x).toLocaleString('en-IN');
+const C=x=>x>=1e7?'₹'+(x/1e7).toFixed(2)+' कोटी':x>=1e5?'₹'+(x/1e5).toFixed(2)+' लाख':R(x);
+const num=(k,l,u,h)=>`<label for="${k}">${l}${u?' <span class="hint" style="display:inline">('+u+')</span>':''}</label><input type="number" step="any" id="${k}" data-k="${k}" value="${P[k]}">${h?'<span class="hint">'+h+'</span>':''}`;
+const sel=(attr,v,list)=>`<select ${attr}>`+list.map(([a,b])=>`<option value="${a}"${String(a)===String(v)?' selected':''}>${b}</option>`).join('')+'</select>';
+const months=MON.map((m,i)=>[i+1,m]);
+const date=(l,y,m,h)=>`<label for="${y}">${l}</label><div class="row">${sel(`data-k="${m}" aria-label="${l} महिना"`,P[m],months)}<input type="number" id="${y}" data-k="${y}" value="${P[y]}" aria-label="${l} वर्ष"></div>${h?'<span class="hint">'+h+'</span>':''}`;
+const rows=(k,fields,add,ml=months)=>P[k].map((r,i)=>`<div class="row">${sel(`data-r="${k}.${i}.m" aria-label="महिना"`,r.m,ml)}<input type="number" data-r="${k}.${i}.y" value="${r.y}" aria-label="वर्ष" placeholder="वर्ष">${fields.map(([f,l])=>`<input type="number" step="any" data-r="${k}.${i}.${f}" value="${r[f]}" aria-label="${l}" placeholder="${l}">`).join('')}<button class="btn alt" data-del="${k}.${i}" aria-label="काढा">✕</button></div>`).join('')+`<div class="chips"><button class="btn alt" data-add="${k}">+ ${add}</button></div>`;
+function form(){
+ const open=[...document.querySelectorAll('#inputs details')].map(d=>d.open);
+ const box=(t,h,i)=>`<details${(open.length?open[i]:i===1||i===2)?' open':''}><summary>${t}</summary><div>${h}</div></details>`;
+ const groups=[
+ ['तुमच्याबद्दल (ऐच्छिक)',`<label for="name">कर्मचाऱ्याचे नाव</label><input id="name" data-k="name" value="${esc(P.name)}"><span class="hint">PDF अहवालावर दिसेल.</span><label>सध्याचे पद</label>${sel('data-k="desig" aria-label="पद"',P.desig,[['','नमूद नाही'],['सहायक प्राध्यापक','सहायक प्राध्यापक'],['सहयोगी प्राध्यापक','सहयोगी प्राध्यापक'],['प्राध्यापक','प्राध्यापक'],['इतर','इतर']])}${P.desig==='इतर'?`<label for="desigOther">पदनाम लिहा</label><input id="desigOther" data-k="desigOther" value="${esc(P.desigOther||'')}" placeholder="तुमचे पदनाम">`:''}<label>वेतन स्तर</label>${sel('data-k="level" aria-label="वेतन स्तर"',P.level,['','AL-10','AL-11','AL-12','AL-13A','AL-14'].map(a=>[a,a||'नमूद नाही']))}`],
+ ['१. सेवा आणि निवृत्ती',date('हिशेब कोणत्या महिन्यापासून','sy','sm','साधारणतः चालू महिना')+date('सेवेचा शेवटचा महिना','ey','em')+date('नियमित सेवेत रुजू महिना','jy','jm')+'<p class="hint" id="svc"></p>'+num('age','निवृत्तीचे वय','वर्षे')+num('toage','तुलना कोणत्या वयापर्यंत','वर्षे','७५, ८५, ९५ वापरून पाहा. बरोबरीचे वय यावर अवलंबून नाही.')],
+ ['२. वेतन, DA आणि आजची NPS',num('basic','सध्याचे मूळ वेतन','₹ दरमहा')+num('da','सध्याचा DA','मूळ वेतनाच्या %','ताजी वेतनपावती पाहा.')+num('corpus','आजची NPS जमा रक्कम','₹','PRAN विवरणातील अंशदान + लाभ')+num('own','तुमचे अंशदान','मूळ+DA च्या %')+num('gov','NPS मधील शासन अंशदान','%')+num('ugov','UPS खात्यातील शासन अंशदान','%','UPS मध्ये १०% + १०% तुमच्या खात्यात; जादा ८.५% सामायिक निधीत.')],
+ ['३. वेतनवाढ आणि पदोन्नती',num('inc','वार्षिक वेतनवाढ','%')+`<label>वेतनवाढीचा महिना</label>${sel('data-k="inc_m" aria-label="वेतनवाढ महिना"',P.inc_m,months)}<label>पदोन्नती (महिना, वर्ष, नवे मूळ वेतन)</label>`+rows('promos',[['b','मूळ वेतन']],'पदोन्नती जोडा')],
+ ['४. DA आणि वेतन आयोग',num('dag','DA ची गृहीत वार्षिक वाढ','%','जानेवारी व जुलैमध्ये लागू.')+'<label>जाहीर झालेला प्रत्यक्ष DA (महिना, वर्ष, %)</label>'+rows('actual',[['da','DA %']],'प्रत्यक्ष DA जोडा',[[1,'जाने'],[7,'जुलै']])+'<label>वेतन आयोग (महिना, वर्ष, फिटमेंट घटक, त्यानंतरचा DA)</label>'+rows('pay',[['f','फिटमेंट'],['da','DA %']],'वेतन आयोग जोडा')+'<span class="hint">नसल्यास रिकामे ठेवा. पदोन्नतीचे वेतन आजच्या वेतनश्रेणीत भरा. थकबाकी धरलेली नाही.</span>'],
+ ['५. परतावा आणि महागाई','<label>निवृत्तीपूर्वी NPS परतावा</label><div class="chips">'+[6,7,9,11].map(v=>`<button class="btn alt" data-ret="${v}" aria-pressed="${+P.ret===v}">${v}%</button>`).join('')+'</div>'+num('ret','परतावा','वार्षिक %')+num('pret','निवृत्तीनंतरच्या पैशावर परतावा','%')+num('arate','वार्षिकीचा दर','%','एकल जीवन, खरेदी किंमत परत नाही')+num('ashare','वार्षिकीसाठी वापरायचा NPS हिस्सा','%','उरलेली रक्कम एकरकमी')+num('inf','महागाई','वार्षिक %')+num('drg','पेन्शनवरील DR वाढ','%','महागाईपेक्षा कमी ठेवून तपासा')+num('disc','बरोबरीसाठी सूट दर (discount)','%','० म्हणजे साधी बेरीज')],
+ ['६. योजनेच्या अटी (शासन निर्णयांनुसार)',num('rpct','RNPS: शेवटच्या मूळ वेतनाच्या','%')+num('rfull','RNPS पूर्ण पेन्शनसाठी सेवा','वर्षे','कमी सेवेस प्रमाणशीर')+num('upct','UPS: १२ महिन्यांच्या सरासरीच्या','%')+num('ufull','UPS पूर्ण पेन्शनसाठी सेवा','वर्षे')+num('ulf','UPS एकरकमी, प्रति पूर्ण ६ महिने','× (मूळ+DA)','१/१० = ०.१')+num('uwd','UPS: स्वतःच्या खात्यातून काढायचा हिस्सा','%','कमाल ६०%. पेन्शन त्या प्रमाणात कमी.')+num('toFam','कुटुंब निवृत्तीवेतन','पेन्शनच्या %')+`<label><input type="checkbox" data-k="ups"${P.ups?' checked':''}>तुलनेत UPS धरा</label>`]];
+ $('inputs').innerHTML=groups.map((g,i)=>box(g[0],g[1],i)).join('');
+}
+if(!('toFam' in P))P.toFam=60; EX.toFam=60;
+const COL={nps:'var(--nps)',rnps:'var(--rnps)',ups:'var(--ups)'}, NM={nps:'NPS मध्ये राहणे',rnps:'RNPS',ups:'UPS'};
+const age=b=>b===null?'१२० वर्षांपर्यंत नाही':b.toFixed(1);
+function line(series,xs,label){
+ const max=Math.max(1,...series.flatMap(s=>s.v))*1.08,small=innerWidth<600,W=small?340:600,H=small?260:300,x=a=>62+(a-xs[0])/(xs[xs.length-1]-xs[0]||1)*(W-76),y=v=>H-30-v/max*(H-44);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">`;
+ for(let i=0;i<=4;i++){const v=max*i/4;s+=`<line x1="62" x2="${W-14}" y1="${y(v)}" y2="${y(v)}" stroke="#e0d5e7"/><text x="56" y="${y(v)+4}" text-anchor="end" font-size="13" fill="#6b5c76">${v>=1e7?(v/1e7).toFixed(1)+' को':v>=1e5?(v/1e5).toFixed(1)+' ला':Math.round(v/1000)+' ह'}</text>`}
+ const st=Math.max(1,Math.round((xs.length-1)/5));xs.forEach((a,i)=>{if(i%st===0)s+=`<text x="${x(a)}" y="${H-8}" text-anchor="middle" font-size="13" fill="#6b5c76">${Math.round(a)}</text>`});
+ series.forEach(z=>s+=`<polyline fill="none" stroke="${COL[z.k]}" stroke-width="3.5" points="${z.v.map((v,i)=>x(xs[i])+','+y(v)).join(' ')}"/><circle cx="${x(xs[z.v.length-1])}" cy="${y(z.v[z.v.length-1])}" r="5" fill="${COL[z.k]}"/>`);
+ return s+'</svg>';
+}
+let summary='';
+function render(){
+ $('exnote').hidden=!!P.cleared;
+ const num_=k=>+P[k]||0, p=clone(P);
+ Object.keys(EX).forEach(k=>{if(typeof EX[k]==='number')p[k]=num_(k)});
+ ['promos','actual','pay'].forEach(k=>p[k]=p[k].map(r=>Object.fromEntries(Object.entries(r).map(([a,b])=>[a,+b||0]))));
+ const span=p.ey*12+p.em-(p.sy*12+p.sm);
+ if(span<0||span>600||p.toage<=p.age||p.toage>120||!(p.basic>0)||!(p.jy>1950)){$('trio').innerHTML='';$('dock').innerHTML='';$('out').innerHTML='<div class="note">निकालासाठी तपशील भरा: मूळ वेतन, DA, रुजू महिना व वर्ष आणि शेवटचा महिना व वर्ष. शेवटचा महिना हिशेबाच्या महिन्यानंतरचा (कमाल ५० वर्षांत), तुलनेचे वय निवृत्ती वयापेक्षा जास्त आणि मूळ वेतन शून्यापेक्षा जास्त हवे.</div>';summary='';return}
+ const r=calc(p), noups=p.ups&&r.svc<10;
+ if(noups)p.ups=false;
+ const keys=p.ups?['nps','rnps','ups']:['nps','rnps'];
+ const sv=$('svc'); if(sv)sv.innerHTML=`निवृत्तीवेळी अर्हताकारी सेवा: <b>${r.svc} पूर्ण वर्षे</b> (${r.svc} वर्षे ${r.svcM%12} महिने)`;
+ const at0=Object.fromEntries(keys.map(k=>[k,r.real(k,0)])), end=r.years;
+ const tot=r.total(end*12), be=r.breakeven('rnps'), bu=r.breakeven('ups');
+ const top=Math.max(1,...keys.map(k=>at0[k]));
+ const sub_=k=>{if(k==='nps')return '<span>तुलनेचा आधार</span>';const d=at0[k]-at0.nps,x=(k==='rnps'?be:bu).be;return `<span>NPS पेक्षा ${R(Math.abs(d))} ${d>=0?'जास्त':'कमी'}</span><span>बरोबरीचे वय ${age(x)}</span>`};
+ $('trio').innerHTML=keys.map(k=>`<div class="pick" style="--c:${COL[k]}"><strong>${NM[k]}</strong><b>${R(at0[k])}</b><div class="bar"><i style="width:${at0[k]/top*100}%"></i></div><div class="meta">${sub_(k)}</div><small>वय ${p.age} ला दरमहा, आजच्या रुपयांत</small></div>`).join('')+(noups?`<div class="pick" style="--c:${COL.ups}"><strong>UPS</strong><b>पात्र नाही</b><small>किमान १० पूर्ण वर्षे अर्हताकारी सेवा आवश्यक</small></div>`:'');
+ $('dock').innerHTML=keys.map(k=>`<span style="--c:${COL[k]}">${NM[k].split(' ')[0]}<b>${C(at0[k])}</b></span>`).join('');
+ const best=keys.reduce((a,b)=>tot[b]>tot[a]?b:a);
+ const famF=r.rn/r.today*p.toFam/100;
+ const ages=[];for(let y=0;y<end;y+=5)ages.push(y);ages.push(end);
+ const yrs=Array.from({length:end+1},(_,i)=>i);
+ let ch;
+ if(chart==='income')ch=line(keys.map(k=>({k,v:yrs.map(y=>r.real(k,y))})),yrs.map(y=>p.age+y),'वयानुसार मासिक उत्पन्न');
+ else{const n=end, xs=be.series.slice(0,n).map(s=>s.age);const se=[{k:'nps',v:be.series.slice(0,n).map(s=>s.nps)},{k:'rnps',v:be.series.slice(0,n).map(s=>s.v)}];if(p.ups)se.push({k:'ups',v:bu.series.slice(0,n).map(s=>s.v)});ch=line(se,xs,'एकत्रित मिळालेली रक्कम')}
+ const table=(h,b)=>`<div class="scroll"><table><tr>${h.map(x=>'<th>'+x+'</th>').join('')}</tr>${b.map(x=>'<tr>'+x.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')}</table></div>`;
+ const rets=[...new Set([6,7,8,9,10,11,12,p.ret])].sort((a,b)=>a-b);
+ const drs=[...new Set([0,1,2,3].map(d=>Math.max(0,p.inf-d)))];
+ const who=[p.name,p.desig==='इतर'?p.desigOther:p.desig,p.level].filter(Boolean).map(esc).join(', ');
+ $('out').innerHTML=`${noups?`<div class="note"><b>UPS साठी पात्र नाही:</b> अर्हताकारी सेवा ${r.svc} वर्षे आहे; किमान १० पूर्ण वर्षे लागतात. म्हणून UPS तुलनेत धरलेली नाही.</div>`:''}<div class="card">${who?'<p><b>'+who+'</b></p>':''}<h2>वय ${p.age} ला: RNPS दरमहा ${R(at0.rnps)}, NPS ${R(at0.nps)} (आजच्या रुपयांत)</h2><ul>
+<li>वय ${p.toage} पर्यंत NPS चा मासिक आकडा ${R(r.real('nps',end))} होतो, कारण एकरकमी रक्कम त्या वयापर्यंत वाटली आहे; RNPS ${R(r.real('rnps',end))}. प्रत्यक्ष रुपयांत RNPS वय ${p.age} ला ${R(r.at(0).rnps)} आणि ${p.toage} ला ${R(r.at(end).rnps)}.</li>
+<li>RNPS चे NPS शी बरोबरीचे वय: <b>${age(be.be)}</b>.${p.ups?` UPS चे: <b>${age(bu.be)}</b>.`:''} त्यापुढे जगल्यास पेन्शनचा पर्याय एकूण जास्त देतो.</li>
+<li>वय ${p.toage} पर्यंत एकूण मूल्य (आजचे रुपये): ${keys.map(k=>NM[k]+' '+C(tot[k])).join(', ')}. या हिशेबात सर्वाधिक: <b>${NM[best]}</b>.</li>
+<li>RNPS निवडल्यास NPS ची ${C(r.handed/r.today)} (आजचे मूल्य), म्हणजे निवृत्तीवर्षीचे ${C(r.handed)}, एकरकमी रक्कम शासनाकडे द्यावी लागते.</li></ul>
+<p class="hint">हा फक्त तुम्ही भरलेल्या आकड्यांचा हिशेब आहे; कोणता पर्याय घ्यावा हे तो सांगत नाही. दीर्घायुष्य, कमी परतावा आणि महागाईइतका DR निश्चित पेन्शनच्या बाजूने; जास्त परतावा, कमी आयुर्मान आणि वारसांसाठी रक्कम ठेवण्याची इच्छा NPS च्या बाजूने.</p></div>
+<div class="card tiles">${[['शेवटचे मूळ वेतन',R(r.last),`${MON[p.em-1]} ${p.ey}, DA ${Math.round((r.da-1)*100)}%`],['निवृत्तीवेळी NPS रक्कम',C(r.pot),'आजचे '+C(r.pot/r.today)],['NPS एकरकमी',C(r.lump),'आजचे '+C(r.lump/r.today)],['पहिले RNPS पेन्शन',R(r.rn),'आजचे '+R(r.rn/r.today)+', DR सह'],...(p.ups?[['UPS एकरकमी',C(r.slump),'आजचे '+C(r.slump/r.today)]]:[]),['कुटुंब निवृत्तीवेतन (RNPS)',R(famF),'दरमहा, आजचे रुपये']].map(t=>`<div><small class="hint">${t[0]}</small><b>${t[1]}</b><small class="hint">${t[2]}</small></div>`).join('')}</div>
+<div class="card"><h3>निवृत्तीनंतरचा आलेख</h3><div class="chips"><button class="btn alt" data-ch="income" aria-pressed="${chart==='income'}">मासिक उत्पन्न</button><button class="btn alt" data-ch="be" aria-pressed="${chart==='be'}">बरोबरीचा बिंदू</button></div><div class="key">${keys.map(k=>`<span><i style="background:${COL[k]}"></i>${NM[k]}</span>`).join('')}</div>${ch}<p class="hint">${chart==='income'?'आजचे रुपये. NPS ची फक्त वार्षिकी स्थिर असल्याने महागाईत तिचे मूल्य घटते.':'निवृत्तीवेळेपासून एकत्रित मिळालेल्या रकमेचे सूट दरानंतरचे मूल्य (आजचे रुपये). रेषा छेदतात ते बरोबरीचे वय.'}</p></div>
+<div class="card"><h3>वयानुसार मासिक उत्पन्न</h3><div class="chips"><button class="btn alt" data-money="today" aria-pressed="${money==='today'}">आजचे ₹</button><button class="btn alt" data-money="actual" aria-pressed="${money==='actual'}">प्रत्यक्ष ₹</button></div>${table(['वय',...keys.map(k=>NM[k].split(' ')[0])],ages.map(y=>[p.age+y,...keys.map(k=>R(money==='today'?r.real(k,y):r.at(y)[k]))]))}</div>
+<div class="card"><h3>NPS ने जास्त कमावले तर?</h3>${table(['NPS परतावा','NPS वय '+p.age+' ला','RNPS वय '+p.age+' ला','RNPS ÷ NPS','बरोबरीचे वय'],rets.map(v=>{const q=calc({...p,ret:v});const a=q.real('nps',0),b=q.real('rnps',0);return[v+'%',R(a),R(b),(b/a).toFixed(2)+'×',age(q.breakeven('rnps').be)]}))}</div>
+<div class="card"><h3>DR महागाईपेक्षा मागे राहिला तर?</h3>${table(['DR वाढ','RNPS वय '+p.age+' ला','RNPS वय '+p.toage+' ला','बरोबरीचे वय'],drs.map(v=>{const q=calc({...p,drg:v});return[v+'%',R(q.real('rnps',0)),R(q.real('rnps',q.years)),age(q.breakeven('rnps').be)]}))}</div>`;
+ summary=`पेन्शन पर्याय तुलना${p.name?' — '+p.name:''}\n`+keys.map(k=>`${NM[k]}: वय ${p.age} ला दरमहा ${R(at0[k])}; वय ${p.toage} पर्यंत एकूण ${C(tot[k])}`).join('\n')+`\nRNPS बरोबरीचे वय: ${age(be.be)}\n(आजचे रुपये; शैक्षणिक अंदाज)`;
+}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+$('inputs').addEventListener('input',e=>{const t=e.target,v=t.type==='checkbox'?t.checked:t.value;
+ if(t.dataset.k)P[t.dataset.k]=v;else if(t.dataset.r){const[k,i,f]=t.dataset.r.split('.');P[k][i][f]=v}else return;save();if(t.dataset.k==='desig')form();render()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.t){document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));['calc','learn','limits'].forEach(t=>$('t-'+t).hidden=t!==d.t);scrollTo(0,0);return}
+ if(d.ch){chart=d.ch;render();return}
+ if(d.money){money=d.money;render();return}
+ if(b.id==='dock'){$('trio').scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(d.ret){P.ret=+d.ret}else if(d.add){P[d.add].push({promos:{y:P.sy+3,m:7,b:''},actual:{y:P.sy+1,m:1,da:''},pay:{y:P.sy+1,m:1,f:'',da:0}}[d.add])}
+ else if(d.del){const[k,i]=d.del.split('.');P[k].splice(i,1)}else return;
+ save();form();render()});
+$('reset').onclick=()=>{P=clone(EX);save();form();render();$('status').textContent='तपशील रीसेट झाले.'};
+const lib=src=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>{e.remove();no()};document.head.appendChild(e)});
+async function makePdf(){
+ if(!window.html2canvas)await lib('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+ if(!window.jspdf)await lib('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+ await document.fonts.ready;
+ const box=document.createElement('div');box.style.cssText='position:absolute;left:-9999px;top:0;width:760px;background:#fff';
+ const who=[P.name,P.desig==='इतर'?P.desigOther:P.desig,P.level].filter(Boolean).map(esc).join(', ');
+ box.innerHTML=`<div class="card"><h2>पेन्शन पर्याय अहवाल</h2>${who?'<b>'+who+'</b><br>':''}${new Date().toLocaleDateString('en-GB')} · मूळ वेतन ${R(+P.basic)} · DA ${+P.da}% · NPS जमा ${R(+P.corpus)} · रुजू ${MON[P.jm-1]} ${+P.jy} · निवृत्ती ${MON[P.em-1]} ${+P.ey}</div><div class="trio">${$('trio').innerHTML}</div>${$('out').innerHTML}<div class="card">${document.querySelector('footer').textContent}</div>`;
+ box.querySelectorAll('.chips').forEach(e=>e.remove());
+ const css=getComputedStyle(document.documentElement);
+ box.querySelectorAll('svg').forEach(v=>{v.setAttribute('width',700);v.setAttribute('height',350);v.querySelectorAll('[stroke],[fill]').forEach(n=>['stroke','fill'].forEach(a=>{const m=(n.getAttribute(a)||'').match(/var\((--\w+)\)/);if(m)n.setAttribute(a,css.getPropertyValue(m[1]).trim())}))});
+ box.querySelectorAll('td,th').forEach(e=>e.style.position='static');box.querySelectorAll('.scroll').forEach(e=>e.style.overflow='visible');
+ document.body.appendChild(box);
+ try{
+  const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'});let y=10;
+  for(const el of box.children){
+   const cv=await html2canvas(el,{scale:2,backgroundColor:'#fff'});
+   let w=190,h=cv.height*w/cv.width;if(h>277){w*=277/h;h=277}
+   if(y+h>287){doc.addPage();y=10}
+   doc.addImage(cv.toDataURL('image/jpeg',.92),'JPEG',10,y,w,h);y+=h+4;
+  }
+  return doc;
+ }finally{box.remove()}
+}
+$('pdf').onclick=async()=>{const st=$('status'),btn=$('pdf');
+ if(!summary){st.textContent='आधी आवश्यक तपशील भरा.';return}
+ btn.disabled=true;st.textContent='PDF तयार होत आहे…';
+ try{const doc=await makePdf(),filename='pension-ahwal.pdf';
+  if(window.claude?.use){const d=await window.claude.use('downloads');if(!d){st.textContent='या दृश्यात डाउनलोड उपलब्ध नाही.';return}await d.save({filename,data:doc.output('blob')})}
+  else doc.save(filename);
+  st.textContent='PDF तयार झाली.'}
+ catch(e){st.textContent='PDF डाउनलोड झाली नाही. इंटरनेट तपासा आणि पुन्हा प्रयत्न करा.'}
+ finally{btn.disabled=false}};
+form();render();
+
+const dockState=()=>{const t=$('trio').getBoundingClientRect();$('dock').hidden=$('t-calc').hidden||!$('dock').innerHTML||t.bottom>0};
+addEventListener('scroll',dockState,{passive:true});document.addEventListener('click',()=>setTimeout(dockState,0));
+const END=Date.parse('2026-12-31T23:59:59+05:30');
+function tick(){const s=Math.max(0,Math.floor((END-Date.now())/1000));
+ $('cd').textContent=Math.floor(s/86400);
+ [['ch',Math.floor(s/3600)%24],['cm',Math.floor(s/60)%60],['cs',s%60]].forEach(([id,v])=>$(id).textContent=String(v).padStart(2,'0'));
+ const t=s?(s<86400?'आज शेवटचा दिवस! लगेच पर्याय द्या.':'कार्यालयीन वेळेपूर्वीच पर्याय सादर करा.'):'मुदत संपली. कार्यालयाकडून खात्री करा.';
+ if($('due').textContent!==t)$('due').textContent=t}
+tick();setInterval(tick,1000);
+const TK='pension-mr-theme2';
+function theme(t){if(!['narangi','jambhla','nila','hirva','maroon'].includes(t))t='narangi';document.documentElement.dataset.th=t;
+ document.querySelectorAll('.themes button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.th===t));
+ document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--plum').trim()}
+document.querySelectorAll('.themes button').forEach(x=>x.onclick=()=>{theme(x.dataset.th);try{localStorage.setItem(TK,x.dataset.th)}catch(e){}});
+let th='';try{th=localStorage.getItem(TK)}catch(e){}theme(th);
+</script></body></html>
